@@ -33,7 +33,8 @@ import org.mayur.todoapp.presentation.ui.components.TodoItem
 @Composable
 fun TodoScreen(
     state: TodoState,
-    onEvent: (TodoEvent) -> Unit
+    onEvent: (TodoEvent) -> Unit,
+    onNavigateToDetail: (String) -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -101,6 +102,9 @@ fun TodoScreen(
                                 },
                                 onDelete = {
                                     onEvent(TodoEvent.DeleteTodo(todo.id))
+                                },
+                                onClick = {
+                                    onNavigateToDetail(todo.id)
                                 }
                             )
                         }

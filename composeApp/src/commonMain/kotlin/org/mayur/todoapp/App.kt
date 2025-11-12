@@ -13,9 +13,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraph
+import androidx.navigation.compose.rememberNavController
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.mayur.todoapp.di.AppModule
+import org.mayur.todoapp.presentation.navigation.NavGraph
 import org.mayur.todoapp.presentation.ui.screens.TodoScreen
 
 import todoappcmp.composeapp.generated.resources.Res
@@ -25,13 +28,12 @@ import todoappcmp.composeapp.generated.resources.compose_multiplatform
 @Preview
 fun App() {
     val viewModel = remember { AppModule.provideTodoViewModel() }
-    val state by viewModel.state.collectAsState()
+    val navController = rememberNavController()
 
     MaterialTheme {
-        TodoScreen(
-            state = state,
-            onEvent = viewModel::onEvent,
-
+        NavGraph(
+            navController = navController,
+            viewModel = viewModel
         )
     }
 }

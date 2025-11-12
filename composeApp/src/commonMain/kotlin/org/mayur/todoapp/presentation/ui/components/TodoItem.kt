@@ -1,5 +1,6 @@
 package org.mayur.todoapp.presentation.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -45,6 +46,9 @@ fun TodoItemPreview() {
         },
         onDelete = {
 
+        },
+        onClick = {
+
         }
     )
 }
@@ -55,10 +59,16 @@ fun TodoItem(
     onToggleComplete: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable {
+                println("Todo clicked: ${todo.id}")
+                onClick()
+            },
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
 
@@ -84,13 +94,16 @@ fun TodoItem(
                         TextDecoration.LineThrough
                     } else {
                         TextDecoration.None
-                    })
+                    }
+                )
                 if (todo.description.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = todo.description,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2
+
                     )
                 }
             }
