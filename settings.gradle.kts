@@ -1,4 +1,4 @@
-rootProject.name = "TodoAppCmp"
+rootProject.name = "TodoApp"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

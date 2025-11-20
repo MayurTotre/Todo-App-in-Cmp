@@ -1,6 +1,7 @@
 package org.mayur.todoapp.domain.repository
 
 import kotlinx.coroutines.flow.Flow
+import org.mayur.todoapp.data.dto.TodoDto
 import org.mayur.todoapp.domain.model.Todo
 
 interface TodoRepository {

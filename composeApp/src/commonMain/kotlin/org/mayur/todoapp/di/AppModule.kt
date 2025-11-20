@@ -1,5 +1,7 @@
 package org.mayur.todoapp.di
 
+import org.mayur.todoapp.data.local.DatabaseProvider
+import org.mayur.todoapp.data.local.database.TodoDatabase
 import org.mayur.todoapp.data.repository.TodoRepositoryImpl
 import org.mayur.todoapp.domain.repository.TodoRepository
 import org.mayur.todoapp.domain.usecase.AddTodoUseCase
@@ -11,8 +13,11 @@ import org.mayur.todoapp.presentation.viewmodel.TodoViewModel
 
 object AppModule {
 
+    private val database: TodoDatabase by lazy {
+        DatabaseProvider.provideDatabaseBuilder().build()
+    }
     private val todoRepository: TodoRepository by lazy {
-        TodoRepositoryImpl()
+        TodoRepositoryImpl(database.todoDao())
     }
 
     private val getAllTodosUseCase: GetAllTodoUseCase by lazy {

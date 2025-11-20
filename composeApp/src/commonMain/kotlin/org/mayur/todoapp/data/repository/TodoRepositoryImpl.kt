@@ -5,41 +5,36 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import org.mayur.todoapp.data.dto.TodoDto
+import org.mayur.todoapp.data.local.dao.TodoDao
 import org.mayur.todoapp.data.mapper.TodoMapper.toDomain
 import org.mayur.todoapp.data.mapper.TodoMapper.toDto
 import org.mayur.todoapp.domain.model.Todo
 import org.mayur.todoapp.domain.repository.TodoRepository
 
-class TodoRepositoryImpl: TodoRepository {
-    private val _todosFlow = MutableStateFlow<List<TodoDto>>(emptyList())
+class TodoRepositoryImpl(
+    private val todoDao: TodoDao
+): TodoRepository {
 
     override fun getAllTodos(): Flow<List<Todo>> {
-        return _todosFlow.map { dtoList ->
-            dtoList.map { it.toDomain() }
+        return todoDao.getAllTodos().map { dtos ->
+            dtos.map { it.toDomain() }
         }
     }
 
     override suspend fun getTodoById(id: String): Todo? {
-        return _todosFlow.value.find { it.id == id }?.toDomain()
+        return todoDao.getTodoById(id)?.toDomain()
     }
 
     override suspend fun addTodo(todo: Todo) {
-        _todosFlow.update { todoDtos ->
-            todoDtos + todo.toDto()
-        }
+        todoDao.addTodo(todo.toDto())
     }
 
     override suspend fun updateTodo(todo: Todo) {
-        _todosFlow.update { currentList ->
-            currentList.map {
-                if (it.id == todo.id) todo.toDto() else it
-            }
-        }
+        todoDao.updateTodo(todo.toDto())
     }
 
     override suspend fun deleteTodo(id: String) {
-        _todosFlow.update { currentList ->
-            currentList.filter { it.id != id }
-        }
+        todoDao.deleteTodo(id)
+
     }
 }
